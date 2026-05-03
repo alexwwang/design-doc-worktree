@@ -18,18 +18,14 @@ A git worktree stores them on a local-only branch, immune to history rewriting.
 test -f scripts/dp-save.sh && git worktree list | grep -q local-assets
 ```
 
-```
-IF NOT installed:
-    READ SKILL_DIR/docs/setup.md → guide user through setup
-    HALT
+If not installed (detection above fails), read `SKILL_DIR/docs/setup.md` and guide setup.
 
-# Installed — handle intent:
-SWITCH intent:
-  "save"     → scripts/dp-save.sh "message"
-  "prune"    → scripts/dp-save.sh --prune "message"
-  "restore"  → scripts/dp-save.sh --restore
-  "edit"     → cd ../<project>-local-assets/design_plan/
-  "force"    → prepend --force to any command above
-  "details"  → READ SKILL_DIR/docs/notes.md
-  "source"   → READ SKILL_DIR/scripts/dp-save.sh
-```
+| Intent | Command |
+|--------|---------|
+| save docs | `scripts/dp-save.sh "message"` |
+| prune stale files | `scripts/dp-save.sh --prune "message"` |
+| restore after rebase | `scripts/dp-save.sh --restore` |
+| skip confirmation | add `--force` before any command |
+| edit in worktree | `cd ../<project>-local-assets/design_plan/` |
+| read rationale | `cat SKILL_DIR/docs/notes.md` |
+| read script | `cat SKILL_DIR/scripts/dp-save.sh` |
