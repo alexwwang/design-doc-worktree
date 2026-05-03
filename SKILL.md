@@ -9,38 +9,21 @@ version: 2.0.0
 date: 2026-05-04
 ---
 
-# Design Document Worktree Protection
+Git rebase/checkout silently deletes gitignored files — irrecoverably. A git worktree
+stores them on a local-only branch, immune to history rewriting.
 
-## Problem
-
-Git rebase/checkout silently delete gitignored files. `git reflog`/`git fsck` cannot
-recover files that were never tracked. A **git worktree** provides permanent protection.
-
-## Detection
-
-Check if the skill is already installed in the current project:
-
-```bash
-test -f scripts/dp-save.sh && git worktree list | grep -q local-assets
 ```
+IF NOT installed (scripts/dp-save.sh missing OR no local-assets worktree):
+    READ SKILL_DIR/docs/setup.md → guide user through setup
+    HALT
 
-- **Not installed** → Read and follow `SKILL_DIR/docs/setup.md`.
-- **Installed** → Use the quick reference below.
-
-## Quick Reference
-
-| Action | Command |
-|--------|---------|
-| Save docs to worktree | `scripts/dp-save.sh "message"` |
-| Save + remove stale files | `scripts/dp-save.sh --prune "message"` |
-| Restore after rebase | `scripts/dp-save.sh --restore` |
-| Skip confirmation prompts | Add `--force` before any command |
-| Edit directly in worktree | `cd ../<project>-local-assets && vim design_plan/file.md` |
-
-## Progressive Disclosure
-
-| Need | Read |
-|------|------|
-| Installation & setup | `SKILL_DIR/docs/setup.md` |
-| Script source code | `SKILL_DIR/scripts/dp-save.sh` |
-| Architecture, rationale, customization | `SKILL_DIR/docs/notes.md` |
+# Installed — handle intent:
+SWITCH intent:
+  "save"     → scripts/dp-save.sh "message"
+  "prune"    → scripts/dp-save.sh --prune "message"
+  "restore"  → scripts/dp-save.sh --restore
+  "edit"     → cd ../<project>-local-assets/design_plan/
+  "force"    → prepend --force to any command above
+  "details"  → READ SKILL_DIR/docs/notes.md
+  "source"   → READ SKILL_DIR/scripts/dp-save.sh
+```
