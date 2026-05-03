@@ -9,11 +9,17 @@ version: 2.0.0
 date: 2026-05-04
 ---
 
-Git rebase/checkout silently deletes gitignored files — irrecoverably. A git worktree
-stores them on a local-only branch, immune to history rewriting.
+Git rebase/checkout silently deletes gitignored files (e.g. `design_plan/`, `docs/drafts/`).
+Since `git reflog`/`git fsck` cannot recover untracked files, the loss is permanent.
+A git worktree stores them on a local-only branch, immune to history rewriting.
+
+```bash
+# Detection: is this skill already installed?
+test -f scripts/dp-save.sh && git worktree list | grep -q local-assets
+```
 
 ```
-IF NOT installed (scripts/dp-save.sh missing OR no local-assets worktree):
+IF NOT installed:
     READ SKILL_DIR/docs/setup.md → guide user through setup
     HALT
 
